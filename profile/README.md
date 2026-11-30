@@ -14,11 +14,13 @@
 | **friday-core** | 엔진·API — 에이전트 런타임, GUARDIAN 승인, 기억, 연동, 음성 인식 | Python 3.12 · FastAPI · SQLite |
 | **friday-web** | PC 화면 — 창·작업표시줄을 갖춘 웹 OS | Vue 3 · Pinia · Vite |
 | **friday-mobile** | 휴대폰 화면 — 하단 탭 홈 화면 앱(PWA) | Vue 3 · Pinia · Vite |
+| **friday-mac** | Mac 메뉴 막대 앱 — 로그인 시 자동 실행, 서버 관리, ⌥Space로 호출 | Swift · AppKit |
 
-세 저장소는 friday-core의 `openapi.json` 계약 하나로 연결됩니다. (저장소는 비공개입니다)
+화면 저장소들은 friday-core의 `openapi.json` 계약 하나로 연결됩니다. (저장소는 비공개입니다)
 
 ```
-PC 브라우저 ─────────────┐
+FRIDAY.app(메뉴 막대) ───┐  로그인 시 자동 실행 · 서버 관리
+PC 브라우저 ─────────────┤
                          ├──▶ friday-core ──▶ 모델(Claude · 로컬 Ollama)
 휴대폰 ─Tailscale(사설)──┘        │          연동(Google · GitHub · 웹 · MCP)
    /m/ friday-mobile             └─ GUARDIAN: 모든 도구 호출의 승인 관문
