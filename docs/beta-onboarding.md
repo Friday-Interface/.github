@@ -50,7 +50,7 @@
 1. Mac: `brew install --cask tailscale` → Tailscale 앱 로그인
 2. 아이폰: Tailscale 앱 설치 → Mac과 **같은 계정**으로 로그인
 3. Mac: `tailscale serve --bg 8765` (명령 형식은 Tailscale 버전별로 확인 필요)
-4. **Mac 설정 → 원격 접속**의 QR을 아이폰 카메라로 열기 → Safari에서 `/m/`
+4. **Mac의 도리 → 설정 → 원격 접속**의 QR을 아이폰 카메라로 열기 → Safari에서 `/m/`
 5. Safari **공유 → 홈 화면에 추가**
 6. 홈 화면의 **도리**로 열어 로그인 → **설정**에서 **푸시 알림 → 이 기기에서 받기**, **패스키 → 이 기기 등록**
 
