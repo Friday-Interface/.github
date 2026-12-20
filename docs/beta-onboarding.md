@@ -16,7 +16,7 @@
 2. 계정 페이지의 **내려받기**에서 Mac 앱(dmg)을 받고, **앱 연결**의 라이선스 키를 준비합니다.
    - 직접 저장소에서 설치할 때(개발 빌드):
      ```bash
-     gh repo clone Friday-Interface/friday-mac ~/FRIDAY/friday-mac   # gh 없으면: brew install gh && gh auth login
+     gh repo clone pobbit-ai/pobbit-mac ~/FRIDAY/friday-mac   # gh 없으면: brew install gh && gh auth login
      ~/FRIDAY/friday-mac/scripts/install.sh
      ```
      설치 스크립트가 friday-core·friday-web·friday-mobile을 받아 빌드하고 `/Applications/FRIDAY.app`을 설치한 뒤 로그인 시 자동 실행을 등록합니다.

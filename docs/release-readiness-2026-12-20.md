@@ -19,10 +19,10 @@
 
 | 저장소 | PR | 브랜치 | 머지 커밋 | 내용 |
 |---|---|---|---|---|
-| `friday-core` | [#115](https://github.com/Friday-Interface/friday-core/pull/115) | `feat/readiness-api` | `31c4ae0` | `GET /api/readiness` · `readiness.py` · `Scheduler.active` · 테스트 15개 · `openapi.json` · README API 요약 |
-| `friday-ui` | [#52](https://github.com/Friday-Interface/friday-ui/pull/52) | `feat/readiness-app` | `a902b82` | `ReadinessApp.vue` · `ReadinessStatus`/`ReadinessItem`/`ReadinessReport` 타입 · 타입 검사 대역 `platform/stores/windows.ts` |
-| `friday-web` | [#76](https://github.com/Friday-Interface/friday-web/pull/76) | `feat/readiness-app` | `e4bfe8b` | `ui:sync`(144개 파일) · 창/아이콘/전체 앱 "도구" 등록 · `README.md` 제품 명칭 정리 |
-| `friday-mobile` | [#56](https://github.com/Friday-Interface/friday-mobile/pull/56) | `feat/readiness-app` | `bfbd95b` | `ui:sync`(144개 파일) · 페이지/아이콘/전체 앱 "도구" 등록 |
+| `friday-core` | [#115](https://github.com/pobbit-ai/pobbit-core/pull/115) | `feat/readiness-api` | `31c4ae0` | `GET /api/readiness` · `readiness.py` · `Scheduler.active` · 테스트 15개 · `openapi.json` · README API 요약 |
+| `friday-ui` | [#52](https://github.com/pobbit-ai/pobbit-ui/pull/52) | `feat/readiness-app` | `a902b82` | `ReadinessApp.vue` · `ReadinessStatus`/`ReadinessItem`/`ReadinessReport` 타입 · 타입 검사 대역 `platform/stores/windows.ts` |
+| `friday-web` | [#76](https://github.com/pobbit-ai/pobbit-web/pull/76) | `feat/readiness-app` | `e4bfe8b` | `ui:sync`(144개 파일) · 창/아이콘/전체 앱 "도구" 등록 · `README.md` 제품 명칭 정리 |
+| `friday-mobile` | [#56](https://github.com/pobbit-ai/pobbit-mobile/pull/56) | `feat/readiness-app` | `bfbd95b` | `ui:sync`(144개 파일) · 페이지/아이콘/전체 앱 "도구" 등록 |
 | `.github` | 이 문서의 PR | `docs/release-readiness-report` | 이 PR 머지 커밋 | 출시 준비 현황과 남은 사람 작업 체크리스트 |
 
 머지 후 `origin/main` 최신 HEAD:
@@ -157,8 +157,8 @@
   - 서명 ID가 없으면 ad-hoc, 공증 프로필이 없으면 공증을 건너뛰고 경고만 남습니다(Gatekeeper 경고 발생).
   - `FRIDAY_LICENSE_PUBKEY` · `UPDATE_SIGNING_KEY` · `FRIDAY_UPDATE_URL` 값을 저장소 밖 비밀 관리에 두고 설정합니다.
 - [ ] **`friday-cloud` 열린 PR 두 건 검토** (이번 작업에서는 건드리지 않음)
-  - [#26](https://github.com/Friday-Interface/friday-cloud/pull/26): 랜딩 제품 이름 변경 PR(구 브랜드명 기준으로 작성됨 — **포빗(Pobbit)** 반영은 후속 작업) — `main` 대상. `mergeable` 상태 미확인(UNKNOWN)이라 리베이스·충돌 확인 후 검토.
-  - [#29](https://github.com/Friday-Interface/friday-cloud/pull/29): 친구 초대 안내 페이지·처리방침 친구 비서 항목 — **대상 브랜치가 `main`이 아닌 다른 기능 브랜치**입니다. 제목대로 **상표 확인 전 병합 금지**이며, 먼저 기반 브랜치를 `main`에 정리할지 결정해야 합니다.
+  - [#26](https://github.com/pobbit-ai/pobbit-cloud/pull/26): 랜딩 제품 이름 변경 PR(구 브랜드명 기준으로 작성됨 — **포빗(Pobbit)** 반영은 후속 작업) — `main` 대상. `mergeable` 상태 미확인(UNKNOWN)이라 리베이스·충돌 확인 후 검토.
+  - [#29](https://github.com/pobbit-ai/pobbit-cloud/pull/29): 친구 초대 안내 페이지·처리방침 친구 비서 항목 — **대상 브랜치가 `main`이 아닌 다른 기능 브랜치**입니다. 제목대로 **상표 확인 전 병합 금지**이며, 먼저 기반 브랜치를 `main`에 정리할지 결정해야 합니다.
 - [ ] **시작 점검 화면 실제 확인**
   - Mac에서 `friday-core` 실행(`make dev` 등) → PC 화면 `전체 앱 → 도구 → 시작 점검`에서 7개 항목이 실제 상태와 맞는지, 정상이 아닌 항목의 바로가기가 해당 화면으로 이동하는지 확인합니다.
   - `GET /api/readiness`는 로그인 없이 401인지, 응답에 키·경로·이메일이 없는지 한 번 더 눈으로 확인하세요.
