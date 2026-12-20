@@ -1,8 +1,9 @@
-# 포빗 (Pobbit)
+# Pobbit
 
-**Friday-Interface — 개인용 멀티에이전트 AI 비서.**
+**Friday-Interface — 모두의 AI 비서 Pobbit.** 부를 때는 “포빗아”.
 
-말·글·제스처로 부르면 총괄 비서 **FRIDAY**(포빗)이 전문 비서들에게 일을 나누고,
+휴대폰·웹에서 카드 없이 무료로 쓰고(기간 제한 없음, 처음 30일은 넉넉하게, 그 뒤엔 짧은 대화로 하루 약 15~25번),
+더 쓰고 싶으면 구독(월 4,900원)합니다. **Mac 앱은 구독자 전용**입니다.
 메일 전송처럼 되돌릴 수 없는 일은 화면에서 원문을 확인하고 승인한 뒤에만 실행합니다.
 
 > 로컬 우선 · 승인 기반 · 모델은 교체 가능한 부품
@@ -11,14 +12,18 @@
 
 ---
 
-## 이름 안내
+## 이름 규칙
 
-| 구분 | 내용 |
-|---|---|
-| 사용자에게 보이는 것 | 제품 이름 **포빗**(Pobbit), 캐릭터 **포빗새**, 인사·알림·화면 문구, 호출어 “포빗아”(옛 “프라이데이”도 계속 인식) |
-| 그대로인 내부 식별자 | 에이전트 ID `FRIDAY`, `FRIDAY_HOME`, 환경 변수 `FRIDAY_*`, 저장소 이름 `friday-*`, API 경로(`/api/dori/*` 포함), DB·키체인 이름, 번들 ID — 사용자에게 보이는 브랜드만 **포빗(Pobbit)**이고, 저장소·코드 이름은 `FRIDAY` 그대로 둡니다 |
+| 어디 | 쓰는 이름 | 예 |
+|---|---|---|
+| 사용자에게 보이는 글자 (화면·알림·랜딩·약관·스토어) | **Pobbit** — 부르는 말은 “포빗아” | 앱 이름 `Pobbit`, 인사·알림 문구, 호출어 “포빗아”(옛 “프라이데이”도 계속 인식) |
+| 내부 id·경로·키·저장소 이름 | **FRIDAY / Dori / `friday-*` 그대로** | 저장소 `friday-*`, 에이전트 ID `FRIDAY`, 환경 변수 `FRIDAY_*`·`DORI_*`, API `/api/dori/*`, 화면 컴포넌트 `Dori.vue`, 라이선스 키 `FRIDAY1-…`, `friday://`, 서버 경로 `/srv/dori`, 번들 ID·`FRIDAY.app` 파일 이름, DB·키체인 이름 |
+
+내부 이름을 바꾸면 발급된 키·저장된 데이터·제자리 업데이트가 끊기므로 바꾸지 않습니다. 새로 쓰는 글자가 사용자에게 보이면 Pobbit, 아니면 기존 내부 이름을 따릅니다.
 
 ## 저장소
+
+저장소 7개의 역할 (한 줄씩):
 
 | 저장소 | 역할 | 기술 | 공개 여부 |
 |---|---|---|---|
@@ -26,9 +31,9 @@
 | **friday-ui** | PC·모바일 공용 화면 코드 — 상태 스토어, API 클라이언트·타입, 페이지, 디자인 토큰, 캐릭터 **포빗** 에셋. `ui:sync`로 두 화면 저장소에 넣고 `ui:check`(해시)로 직접 수정을 막음 | Vue 3 · TypeScript | 비공개 |
 | **friday-web** | PC 화면 — 시작 화면 · 로그인 · 웹 OS(바탕화면·창·작업표시줄) | Vue 3 · Pinia · Vite · TypeScript | 비공개 |
 | **friday-mobile** | 휴대폰 화면 — 홈 화면 앱(PWA), `friday-core`가 `/m/`에서 서비스. 같은 화면을 Capacitor로 감싼 Android 앱 포함 | Vue 3 · Pinia · Vite | 비공개 |
-| **friday-mac** | Mac 메뉴 막대 앱 — 로그인 시 자동 실행, 서버 관리, ⌥Space로 창 열기, macOS 알림 | Swift · AppKit | 비공개 |
+| **friday-mac** | Mac 메뉴 막대 앱(구독자 전용) — 로그인 시 자동 실행, 서버 관리, ⌥Space로 창 열기, macOS 알림 | Swift · AppKit | 비공개 |
 | **friday-browser** | 포빗 브라우저 — 비서에게 안전하게 맡기는 Chromium 제어(무포트 `--remote-debugging-pipe`, 심부름 모드, 민감 입력 차단·사람 넘기기) | Electron · Chromium · Python | 비공개 |
-| **friday-cloud** | 판매 사이트·계정·결제 — 가입·구독(Paddle · Google Play), Ed25519 라이선스, 서버 포빗(`/api/dori/*`), 친구 비서 암호화 우편함(`/friends/*`) | Python | 비공개 |
+| **friday-cloud** | 판매 사이트·계정·결제·베타 서버 — 가입·구독(Paddle · Google Play), Ed25519 라이선스, 서버 포빗(`/api/dori/*`), 친구 비서 암호화 우편함(`/friends/*`) | Python | 비공개 |
 | **Friday-Interface.github.io** | 공개 랜딩 페이지 — `friday-cloud`에서 자동 배포 | HTML | 공개 |
 
 화면 저장소(`friday-web` · `friday-mobile`)는 `friday-core`의 `openapi.json` 계약 하나로 엔진과 연결됩니다.
@@ -96,5 +101,6 @@ Mac과 같은 Tailscale 계정으로 연결하며, 앱이 화면에 떠 있을 �
 ## 기여 규칙
 
 - 커밋: `TYPE : 명사형 요약` — `FEAT` · `FIX` · `REFACTOR` · `TEST` · `DOCS` · `STYLE` · `CHORE` · `BUILD`
-- 흐름: 이슈 `[TYPE] 제목` → `feat/…` 브랜치 → PR `TYPE : 제목` (`Closes #n`) → 테스트·빌드 확인 후 병합
+- 흐름: 이슈 `[TYPE] 제목` → 작업 브랜치 → PR `TYPE : 제목` (`Closes #n`) **base는 `develop`** → 로컬 테스트·빌드 확인 후 병합
+- `develop` → `main` 올림은 오너 허락을 받은 뒤에만. `main`은 자체 러너 CI를 거치고, `friday-cloud`는 CI가 초록이면 베타 서버에 자동 배포됩니다. `develop`에서는 CI가 돌지 않으니 PR 전에 로컬에서 시험합니다.
 - 라벨은 종류 + `영역: …`, 일정은 마일스톤으로 관리합니다.
