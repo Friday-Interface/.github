@@ -1,4 +1,4 @@
-# 도리(Dori) 출시 준비 현황 — 2026-12-20
+# 포빗(Pobbit) 출시 준비 현황 — 2026-12-20
 
 밤사이 진행한 상용화 마무리 스프린트의 결과와, 실제 출시 전에 **사람이 직접 해야 할 항목**을 정리합니다.
 이 문서는 공개 저장소에 올라가므로 비밀 값·계정 정보·개인 경로는 담지 않습니다.
@@ -9,7 +9,7 @@
 
 - 상용화 준비도를 한 화면에서 확인하는 **시작 점검**을 엔진(`friday-core`)과 PC·휴대폰 화면(`friday-web` · `friday-mobile`, 공용 코드 `friday-ui`)에 추가했습니다.
 - `friday-core`의 `GET /api/readiness`는 DB · 모델 엔진 · 요청 대기열 · 결과물 내보내기 · 스케줄러 · 승인 정책(GUARDIAN) · 외부 연동 7개 항목을 **실제 런타임 상태**로 점검해 `ok` / `warn` / `missing` 과 짧은 조치 안내를 돌려줍니다. 비밀 값·계정 주소·개인 경로·예외 원문은 담지 않습니다.
-- `friday-web` README의 구 명칭(`FRIDAY`)을 **도리(Dori)** 기준으로 정리했습니다.
+- `friday-web` README의 구 명칭(`FRIDAY`)을 **포빗(Pobbit)** 기준으로 정리했습니다.
 - 운영 안정성(대기열 · 내보내기 · API · 테스트) 점검 결과 **추가로 고쳐야 할 확실한 결함은 없었습니다** (아래 5절).
 - 로컬 검증(린트 · API 계약 · 테스트 · 공용 코드 SHA-256 · 정적 검사)은 통과했고, **Node.js가 없는 환경이라 화면 빌드·타입 검사·E2E는 실행하지 못했습니다**(아래 4절). GitHub Actions CI도 결제(Billing) 문제로 실행되지 않아, 발표 전에 아래 7절의 첫 항목을 먼저 처리해야 합니다.
 
@@ -21,7 +21,7 @@
 |---|---|---|---|---|
 | `friday-core` | [#115](https://github.com/Friday-Interface/friday-core/pull/115) | `feat/readiness-api` | `31c4ae0` | `GET /api/readiness` · `readiness.py` · `Scheduler.active` · 테스트 15개 · `openapi.json` · README API 요약 |
 | `friday-ui` | [#52](https://github.com/Friday-Interface/friday-ui/pull/52) | `feat/readiness-app` | `a902b82` | `ReadinessApp.vue` · `ReadinessStatus`/`ReadinessItem`/`ReadinessReport` 타입 · 타입 검사 대역 `platform/stores/windows.ts` |
-| `friday-web` | [#76](https://github.com/Friday-Interface/friday-web/pull/76) | `feat/readiness-app` | `e4bfe8b` | `ui:sync`(144개 파일) · 창/아이콘/전체 앱 "도구" 등록 · `README.md` 도리 명칭 정리 |
+| `friday-web` | [#76](https://github.com/Friday-Interface/friday-web/pull/76) | `feat/readiness-app` | `e4bfe8b` | `ui:sync`(144개 파일) · 창/아이콘/전체 앱 "도구" 등록 · `README.md` 제품 명칭 정리 |
 | `friday-mobile` | [#56](https://github.com/Friday-Interface/friday-mobile/pull/56) | `feat/readiness-app` | `bfbd95b` | `ui:sync`(144개 파일) · 페이지/아이콘/전체 앱 "도구" 등록 |
 | `.github` | 이 문서의 PR | `docs/release-readiness-report` | 이 PR 머지 커밋 | 출시 준비 현황과 남은 사람 작업 체크리스트 |
 
@@ -64,7 +64,7 @@
 | 항목 `id` | 점검 내용 | `ok`가 아닐 때 |
 |---|---|---|
 | `db` | SQLite 응답과 테이블 수 | `missing` — 디스크·권한 확인 후 엔진 재시작 |
-| `model` | 엔진 모드(live/mock) · 사용량 출처(내 API 키/도리 계정/없음) · 준비 여부 | `warn` mock 모드 / `missing` live인데 자격 없음 |
+| `model` | 엔진 모드(live/mock) · 사용량 출처(내 API 키/포빗 계정/없음) · 준비 여부 | `warn` mock 모드 / `missing` live인데 자격 없음 |
 | `queue` | 상태별 카운트(pending·processing·completed·failed) | `warn` 실패 격리 1건 이상 — 요청 대기열에서 재시도·삭제 |
 | `exports` | 내보내기 폴더 쓰기 가능 여부 · 보관 건수/한도 | `missing` 쓰기 불가 / `warn` 한도 도달 |
 | `scheduler` | 점검 루프 활성 여부 · 등록 일정 수 | `warn` 비활성 — 엔진 실행 여부 확인 |
@@ -81,7 +81,7 @@
 |---|---|---|
 | **기획(PM)** | 항목별 가치·수용 기준·예외 케이스 정의, 범위 밖 기능(자동 수정·이력·알림) 명시 | 4개 PR + 이 문서에 반영 |
 | **개발(DEV)** | 최소 구현, `openapi.json` 재생성, `ui:sync` SHA-256 동기화 | 완료 |
-| **검수(REVIEW)** | diff 재검토 — 비밀 값·토큰·계정 주소·개인 경로·예외 원문 비노출, 인증 미들웨어(401) 확인, 명칭 일관성(도리 vs 내부 식별자) 확인, 공개 저장소 민감 정보 없음 | 결함 1건(`try/except: pass` 린트) 수정 후 머지 |
+| **검수(REVIEW)** | diff 재검토 — 비밀 값·토큰·계정 주소·개인 경로·예외 원문 비노출, 인증 미들웨어(401) 확인, 명칭 일관성(포빗 vs 내부 식별자) 확인, 공개 저장소 민감 정보 없음 | 결함 1건(`try/except: pass` 린트) 수정 후 머지 |
 | **QA** | 아래 수치 | 통과(항목별 미실행은 환경 제한으로 명시) |
 
 실행한 검증과 수치:
@@ -157,7 +157,7 @@
   - 서명 ID가 없으면 ad-hoc, 공증 프로필이 없으면 공증을 건너뛰고 경고만 남습니다(Gatekeeper 경고 발생).
   - `FRIDAY_LICENSE_PUBKEY` · `UPDATE_SIGNING_KEY` · `FRIDAY_UPDATE_URL` 값을 저장소 밖 비밀 관리에 두고 설정합니다.
 - [ ] **`friday-cloud` 열린 PR 두 건 검토** (이번 작업에서는 건드리지 않음)
-  - [#26](https://github.com/Friday-Interface/friday-cloud/pull/26): 랜딩 제품 이름 도리(Dori)·도리새 — `main` 대상. `mergeable` 상태 미확인(UNKNOWN)이라 리베이스·충돌 확인 후 검토.
+  - [#26](https://github.com/Friday-Interface/friday-cloud/pull/26): 랜딩 제품 이름 변경 PR(구 브랜드명 기준으로 작성됨 — **포빗(Pobbit)** 반영은 후속 작업) — `main` 대상. `mergeable` 상태 미확인(UNKNOWN)이라 리베이스·충돌 확인 후 검토.
   - [#29](https://github.com/Friday-Interface/friday-cloud/pull/29): 친구 초대 안내 페이지·처리방침 친구 비서 항목 — **대상 브랜치가 `main`이 아닌 다른 기능 브랜치**입니다. 제목대로 **상표 확인 전 병합 금지**이며, 먼저 기반 브랜치를 `main`에 정리할지 결정해야 합니다.
 - [ ] **시작 점검 화면 실제 확인**
   - Mac에서 `friday-core` 실행(`make dev` 등) → PC 화면 `전체 앱 → 도구 → 시작 점검`에서 7개 항목이 실제 상태와 맞는지, 정상이 아닌 항목의 바로가기가 해당 화면으로 이동하는지 확인합니다.
