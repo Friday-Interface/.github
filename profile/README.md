@@ -1,6 +1,6 @@
 # Pobbit
 
-**Friday-Interface — 모두의 AI 비서 Pobbit.** 부를 때는 “포빗아”.
+**pobbit-ai — 모두의 AI 비서 Pobbit.** 부를 때는 “포빗아”.
 
 휴대폰·웹에서 카드 없이 무료로 쓰고(기간 제한 없음, 처음 30일은 넉넉하게, 그 뒤엔 짧은 대화로 하루 약 15~25번),
 더 쓰고 싶으면 구독(월 4,900원)합니다. **Mac 앱은 구독자 전용**입니다.
@@ -8,7 +8,7 @@
 
 > 로컬 우선 · 승인 기반 · 모델은 교체 가능한 부품
 
-공개 랜딩 페이지: <https://friday-interface.github.io/>
+공개 랜딩 페이지: <https://pobbit-ai.github.io/>
 
 ---
 
@@ -17,7 +17,7 @@
 | 어디 | 쓰는 이름 | 예 |
 |---|---|---|
 | 사용자에게 보이는 글자 (화면·알림·랜딩·약관·스토어) | **Pobbit** — 부르는 말은 “포빗아” | 앱 이름 `Pobbit`, 인사·알림 문구, 호출어 “포빗아”(옛 “프라이데이”도 계속 인식) |
-| 내부 id·경로·키·저장소 이름 | **FRIDAY / Dori / `friday-*` 그대로** | 저장소 `friday-*`, 에이전트 ID `FRIDAY`, 환경 변수 `FRIDAY_*`·`DORI_*`, API `/api/dori/*`, 화면 컴포넌트 `Dori.vue`, 라이선스 키 `FRIDAY1-…`, `friday://`, 서버 경로 `/srv/dori`, 번들 ID·`FRIDAY.app` 파일 이름, DB·키체인 이름 |
+| 내부 id·경로·키·로컬 폴더 이름 (GitHub 저장소는 `pobbit-*`) | **FRIDAY / Dori / `friday-*` 그대로** | 로컬 폴더 `friday-*`, 에이전트 ID `FRIDAY`, 환경 변수 `FRIDAY_*`·`DORI_*`, API `/api/dori/*`, 화면 컴포넌트 `Dori.vue`, 라이선스 키 `FRIDAY1-…`, `friday://`, 서버 경로 `/srv/dori`, 번들 ID·`FRIDAY.app` 파일 이름, DB·키체인 이름 |
 
 내부 이름을 바꾸면 발급된 키·저장된 데이터·제자리 업데이트가 끊기므로 바꾸지 않습니다. 새로 쓰는 글자가 사용자에게 보이면 Pobbit, 아니면 기존 내부 이름을 따릅니다.
 
@@ -27,14 +27,14 @@
 
 | 저장소 | 역할 | 기술 | 공개 여부 |
 |---|---|---|---|
-| **friday-core** | 엔진 — 에이전트 런타임(위임·스트리밍), GUARDIAN 승인, 기억, 연동, 스케줄러, 로컬 음성 인식 | Python 3.12 · FastAPI · SQLite | 비공개 |
-| **friday-ui** | PC·모바일 공용 화면 코드 — 상태 스토어, API 클라이언트·타입, 페이지, 디자인 토큰, 캐릭터 **포빗** 에셋. `ui:sync`로 두 화면 저장소에 넣고 `ui:check`(해시)로 직접 수정을 막음 | Vue 3 · TypeScript | 비공개 |
-| **friday-web** | PC 화면 — 시작 화면 · 로그인 · 웹 OS(바탕화면·창·작업표시줄) | Vue 3 · Pinia · Vite · TypeScript | 비공개 |
-| **friday-mobile** | 휴대폰 화면 — 홈 화면 앱(PWA), `friday-core`가 `/m/`에서 서비스. 같은 화면을 Capacitor로 감싼 Android 앱 포함 | Vue 3 · Pinia · Vite | 비공개 |
-| **friday-mac** | Mac 메뉴 막대 앱(구독자 전용) — 로그인 시 자동 실행, 서버 관리, ⌥Space로 창 열기, macOS 알림 | Swift · AppKit | 비공개 |
-| **friday-browser** | 포빗 브라우저 — 비서에게 안전하게 맡기는 Chromium 제어(무포트 `--remote-debugging-pipe`, 심부름 모드, 민감 입력 차단·사람 넘기기) | Electron · Chromium · Python | 비공개 |
-| **friday-cloud** | 판매 사이트·계정·결제·베타 서버 — 가입·구독(Paddle · Google Play), Ed25519 라이선스, 서버 포빗(`/api/dori/*`), 친구 비서 암호화 우편함(`/friends/*`) | Python | 비공개 |
-| **Friday-Interface.github.io** | 공개 랜딩 페이지 — `friday-cloud`에서 자동 배포 | HTML | 공개 |
+| **pobbit-core** | 엔진 — 에이전트 런타임(위임·스트리밍), GUARDIAN 승인, 기억, 연동, 스케줄러, 로컬 음성 인식 | Python 3.12 · FastAPI · SQLite | 비공개 |
+| **pobbit-ui** | PC·모바일 공용 화면 코드 — 상태 스토어, API 클라이언트·타입, 페이지, 디자인 토큰, 캐릭터 **포빗** 에셋. `ui:sync`로 두 화면 저장소에 넣고 `ui:check`(해시)로 직접 수정을 막음 | Vue 3 · TypeScript | 비공개 |
+| **pobbit-web** | PC 화면 — 시작 화면 · 로그인 · 웹 OS(바탕화면·창·작업표시줄) | Vue 3 · Pinia · Vite · TypeScript | 비공개 |
+| **pobbit-mobile** | 휴대폰 화면 — 홈 화면 앱(PWA), `friday-core`가 `/m/`에서 서비스. 같은 화면을 Capacitor로 감싼 Android 앱 포함 | Vue 3 · Pinia · Vite | 비공개 |
+| **pobbit-mac** | Mac 메뉴 막대 앱(구독자 전용) — 로그인 시 자동 실행, 서버 관리, ⌥Space로 창 열기, macOS 알림 | Swift · AppKit | 비공개 |
+| **pobbit-browser** | 포빗 브라우저 — 비서에게 안전하게 맡기는 Chromium 제어(무포트 `--remote-debugging-pipe`, 심부름 모드, 민감 입력 차단·사람 넘기기) | Electron · Chromium · Python | 비공개 |
+| **pobbit-cloud** | 판매 사이트·계정·결제·베타 서버 — 가입·구독(Paddle · Google Play), Ed25519 라이선스, 서버 포빗(`/api/dori/*`), 친구 비서 암호화 우편함(`/friends/*`) | Python | 비공개 |
+| **pobbit-ai.github.io** | 공개 랜딩 페이지 — `friday-cloud`에서 자동 배포 | HTML | 공개 |
 
 화면 저장소(`friday-web` · `friday-mobile`)는 `friday-core`의 `openapi.json` 계약 하나로 엔진과 연결됩니다.
 이 `.github` 저장소는 조직 페이지에 표시되는 이 프로필만 담은 공개 저장소입니다.
@@ -61,7 +61,7 @@ friday-cloud (판매·계정 서버)
   ├─ 계정 · 구독 결제(Paddle · Google Play) · Ed25519 라이선스 ──▶ Mac 앱이 오프라인 확인
   ├─ /api/dori/*  서버 포빗 (휴대폰 중심)
   ├─ /friends/*   친구 비서 암호화 우편함
-  └─ 랜딩 정적 빌드 ──▶ Friday-Interface.github.io
+  └─ 랜딩 정적 빌드 ──▶ pobbit-ai.github.io
 ```
 
 ## 비서
